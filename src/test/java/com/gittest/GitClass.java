@@ -9,4 +9,8 @@ public class GitClass {
 	private void nive() {
 		System.out.println("Nive");
 	}
+	
+	private void lavan() {
+		System.out.println("Lavan");
+	}
 }
