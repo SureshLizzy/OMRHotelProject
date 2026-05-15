@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+<script src="js/jquery.min.js"></script>
+<script src="js/jquery.tablesorter.min.js"></script>
+<script src="js/Chart.min.js"></script>
+<script src="js/moment.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+
+<link rel="stylesheet" href="css/bootstrap.min.css" type="text/css"/>
+<link rel="stylesheet" href="css/cucumber.css" type="text/css"/>
+<link rel="stylesheet" href="css/font-awesome.min.css"/>
+<link rel="shortcut icon" href="images/favicon.png"/>
+
+<script>
+$(document).ready(function() {
+    // this will tell tablesorter to try looking for the data-value attribute
+    // if present, it'll sort by that instead
+    // otherwise, it'll sort by the text content of the table cell
+    $("#tablesorter").tablesorter({
+        textAttribute: 'data-value',
+        // ignores the first row of the header, the 'scenario', 'steps', since
+        // sorting those doesn't make sense
+        selectorHeaders: '> thead tr:not(.dont-sort) th',
+        // use a stable sort
+        sortStable: true
+    });
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+
+<title>Cucumber Reports  - Steps Overview</title>
+
+</head>
+<body>
+
+<nav class="navbar navbar-default navbar-fixed-top" id="navigation">
+  <div class="container-fluid">
+    <div class="collapse navbar-collapse">
+      <p class="navbar-text navbar-left">Cucumber Report</p>
+      <ul class="nav navbar-nav navbar-right">
+        <li role="presentation" ><a href="overview-features.html">Features</a></li>
+        <li role="presentation" ><a href="overview-tags.html">Tags</a></li>
+        <li role="presentation"     class="active" ><a href="overview-steps.html">Steps</a></li>
+        <li role="presentation" ><a href="overview-failures.html">Failures</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<div class="container-fluid">
+  <div class="col-md-5 col-md-offset-1">
+
+<table class="table table-bordered" id="build-info">
+  <thead>
+    <tr>
+      <th>Project</th>
+      <th>Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="info">
+      <td>OmrBranch Automation</td>
+      <td>02 Jun 2023, 00:15</td>
+    </tr>
+  </tbody>
+</table>
+
+  </div>
+  <div class="col-md-3 col-md-offset-2">
+  </div>
+</div>
+
+
+<div id="report-lead" class="container-fluid">
+  <div class="col-md-10 col-md-offset-1">
+    <h2>Steps Statistics</h2>
+      <p>The following graph shows step statistics for this build. Below list is based on results.
+ step does not provide information about result then is not listed below.
+ Additionally @Before and @After are not counted because they are part of the scenarios, not steps.</p>
+  </div>
+</div>
+
+<div class="container-fluid" id="report">
+  <div class="row">
+    <div class="col-md-10 col-md-offset-1">
+      <table id="tablesorter" class="stats-table table-hover">
+
+        <thead>
+          <tr class="header">
+            <th>Implementation</th>
+            <th>Occurrences</th>
+            <th>Average duration</th>
+            <th>Max duration</th>
+            <th>Total durations</th>
+            <th>Ratio</th>
+          </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+              <td class="location">com.stepdefinition.CommonStep.user_should_verify_success_message_after_login(java.lang.String)</td>
+              <td>25</td>
+              <td class="duration" data-value="5280480000">5.280</td>
+              <td class="duration" data-value="5280480000">6.790</td>
+              <td class="duration" data-value="132012000000">2:12.012</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.HooksClass.afterScenario(io.cucumber.java.Scenario)</td>
+              <td>26</td>
+              <td class="duration" data-value="355192307">0.355</td>
+              <td class="duration" data-value="355192307">1.201</td>
+              <td class="duration" data-value="9235000000">9.235</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.HooksClass.beforeScenario(io.cucumber.java.Scenario)</td>
+              <td>26</td>
+              <td class="duration" data-value="5761769230">5.761</td>
+              <td class="duration" data-value="5761769230">10.583</td>
+              <td class="duration" data-value="149806000000">2:29.806</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC1_LoginStep.user_is_on_omr_branch_hotel_page()</td>
+              <td>26</td>
+              <td class="duration" data-value="461538">0.000</td>
+              <td class="duration" data-value="461538">0.005</td>
+              <td class="duration" data-value="12000000">0.012</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC1_LoginStep.user_login(java.lang.String,java.lang.String)</td>
+              <td>25</td>
+              <td class="duration" data-value="1587800000">1.587</td>
+              <td class="duration" data-value="1587800000">2.525</td>
+              <td class="duration" data-value="39695000000">39.695</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC1_LoginStep.user_login_with_enter_key(java.lang.String,java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="1254000000">1.254</td>
+              <td class="duration" data-value="1254000000">1.254</td>
+              <td class="duration" data-value="1254000000">1.254</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC1_LoginStep.user_should_verify_error_message_after_login(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="1790000000">1.790</td>
+              <td class="duration" data-value="1790000000">1.790</td>
+              <td class="duration" data-value="1790000000">1.790</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC2_ExploreHotelStep.user_search_hotels_and(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)</td>
+              <td>16</td>
+              <td class="duration" data-value="10034125000">10.034</td>
+              <td class="duration" data-value="10034125000">18.216</td>
+              <td class="duration" data-value="160546000000">2:40.546</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC2_ExploreHotelStep.user_search_hotels_with_all_room_type_and(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="17285000000">17.285</td>
+              <td class="duration" data-value="17285000000">17.285</td>
+              <td class="duration" data-value="17285000000">17.285</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC2_ExploreHotelStep.user_search_hotels_with_only_mandatory_fields_and(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="7902000000">7.902</td>
+              <td class="duration" data-value="7902000000">7.902</td>
+              <td class="duration" data-value="7902000000">7.902</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC2_ExploreHotelStep.user_search_hotels_without_entering_any_fields()</td>
+              <td>1</td>
+              <td class="duration" data-value="9649000000">9.649</td>
+              <td class="duration" data-value="9649000000">9.649</td>
+              <td class="duration" data-value="9649000000">9.649</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC2_ExploreHotelStep.user_should_verify_after_search_hotel_success_message(java.lang.String)</td>
+              <td>19</td>
+              <td class="duration" data-value="2305736842">2.305</td>
+              <td class="duration" data-value="2305736842">3.308</td>
+              <td class="duration" data-value="43809000000">43.809</td>
+              <td class="failed">94.74%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC2_ExploreHotelStep.user_should_verify_all_six_error_message_and(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="1718000000">1.718</td>
+              <td class="duration" data-value="1718000000">1.718</td>
+              <td class="duration" data-value="1718000000">1.718</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC2_ExploreHotelStep.user_should_verify_same_filter_is_selected(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="141000000">0.141</td>
+              <td class="duration" data-value="141000000">0.141</td>
+              <td class="duration" data-value="141000000">0.141</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC3_SelectHotelStep.user_accept_hotel_booking_alert()</td>
+              <td>11</td>
+              <td class="duration" data-value="148545454">0.148</td>
+              <td class="duration" data-value="148545454">0.318</td>
+              <td class="duration" data-value="1634000000">1.634</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC3_SelectHotelStep.user_click_price_high_to_low_radio_button()</td>
+              <td>1</td>
+              <td class="duration" data-value="813000000">0.813</td>
+              <td class="duration" data-value="813000000">0.813</td>
+              <td class="duration" data-value="813000000">0.813</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC3_SelectHotelStep.user_click_price_low_to_high_radio_button()</td>
+              <td>1</td>
+              <td class="duration" data-value="543000000">0.543</td>
+              <td class="duration" data-value="543000000">0.543</td>
+              <td class="duration" data-value="543000000">0.543</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC3_SelectHotelStep.user_dismiss_hotel_booking_alert()</td>
+              <td>1</td>
+              <td class="duration" data-value="68000000">0.068</td>
+              <td class="duration" data-value="68000000">0.068</td>
+              <td class="duration" data-value="68000000">0.068</td>
+              <td class="failed">0.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC3_SelectHotelStep.user_select_first_hotel_name_and_save_the_hotel_name_and_the_price()</td>
+              <td>12</td>
+              <td class="duration" data-value="1168166666">1.168</td>
+              <td class="duration" data-value="1168166666">1.489</td>
+              <td class="duration" data-value="14018000000">14.018</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC3_SelectHotelStep.user_should_verify_all_hotels_arranged_in_descending_order()</td>
+              <td>1</td>
+              <td class="duration" data-value="8651000000">8.651</td>
+              <td class="duration" data-value="8651000000">8.651</td>
+              <td class="duration" data-value="8651000000">8.651</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC3_SelectHotelStep.user_should_verify_all_hotels_arranged_in_sorting_order()</td>
+              <td>1</td>
+              <td class="duration" data-value="10853000000">10.853</td>
+              <td class="duration" data-value="10853000000">10.853</td>
+              <td class="duration" data-value="10853000000">10.853</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC3_SelectHotelStep.user_should_verify_hotel_names_ends_with_selected_filter_is_listed(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="4055000000">4.055</td>
+              <td class="duration" data-value="4055000000">4.055</td>
+              <td class="duration" data-value="4055000000">4.055</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC3_SelectHotelStep.user_should_verify_selected_hotel_name_success_message(java.lang.String)</td>
+              <td>11</td>
+              <td class="duration" data-value="2213272727">2.213</td>
+              <td class="duration" data-value="2213272727">2.889</td>
+              <td class="duration" data-value="24346000000">24.346</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC4_BookHotelStep.user_add_gst_details_and_and_click_next(java.lang.String,java.lang.String,java.lang.String)</td>
+              <td>7</td>
+              <td class="duration" data-value="1395571428">1.395</td>
+              <td class="duration" data-value="1395571428">1.588</td>
+              <td class="duration" data-value="9769000000">9.769</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC4_BookHotelStep.user_add_special_request_and_click_next(java.lang.String)</td>
+              <td>6</td>
+              <td class="duration" data-value="307000000">0.307</td>
+              <td class="duration" data-value="307000000">0.377</td>
+              <td class="duration" data-value="1842000000">1.842</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC4_BookHotelStep.user_click_myself_radio_button_and_add_guest_details_and(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)</td>
+              <td>9</td>
+              <td class="duration" data-value="2859777777">2.859</td>
+              <td class="duration" data-value="2859777777">3.472</td>
+              <td class="duration" data-value="25738000000">25.738</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC4_BookHotelStep.user_click_next_button()</td>
+              <td>2</td>
+              <td class="duration" data-value="220000000">0.220</td>
+              <td class="duration" data-value="220000000">0.237</td>
+              <td class="duration" data-value="440000000">0.440</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC4_BookHotelStep.user_proceed_the_payment_using(java.lang.String,io.cucumber.datatable.DataTable)</td>
+              <td>9</td>
+              <td class="duration" data-value="4190333333">4.190</td>
+              <td class="duration" data-value="4190333333">4.599</td>
+              <td class="duration" data-value="37713000000">37.713</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC4_BookHotelStep.user_should_click_next_button_without_entering_guest_details()</td>
+              <td>1</td>
+              <td class="duration" data-value="726000000">0.726</td>
+              <td class="duration" data-value="726000000">0.726</td>
+              <td class="duration" data-value="726000000">0.726</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC4_BookHotelStep.user_should_verify_all_six_guest_details_error_message_and(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="1025000000">1.025</td>
+              <td class="duration" data-value="1025000000">1.025</td>
+              <td class="duration" data-value="1025000000">1.025</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC4_BookHotelStep.user_should_verify_booking_confirmed_message_and_save_the_generated_order_id(java.lang.String)</td>
+              <td>9</td>
+              <td class="duration" data-value="597888888">0.597</td>
+              <td class="duration" data-value="597888888">0.660</td>
+              <td class="duration" data-value="5381000000">5.381</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC4_BookHotelStep.user_should_verify_same_hotel_is_booked()</td>
+              <td>9</td>
+              <td class="duration" data-value="667111111">0.667</td>
+              <td class="duration" data-value="667111111">0.813</td>
+              <td class="duration" data-value="6004000000">6.004</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC5_ChangeBookingStep.user_edit_booking_date(java.lang.String)</td>
+              <td>3</td>
+              <td class="duration" data-value="19215666666">19.215</td>
+              <td class="duration" data-value="19215666666">48.002</td>
+              <td class="duration" data-value="57647000000">57.647</td>
+              <td class="failed">66.67%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC5_ChangeBookingStep.user_edit_booking_date_of_first_available_order_detail(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="5042000000">5.042</td>
+              <td class="duration" data-value="5042000000">5.042</td>
+              <td class="duration" data-value="5042000000">5.042</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC5_ChangeBookingStep.user_enter_the_existing_order_id(java.lang.String)</td>
+              <td>2</td>
+              <td class="duration" data-value="697000000">0.697</td>
+              <td class="duration" data-value="697000000">0.733</td>
+              <td class="duration" data-value="1394000000">1.394</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC5_ChangeBookingStep.user_enter_the_generated_order_id()</td>
+              <td>3</td>
+              <td class="duration" data-value="834666666">0.834</td>
+              <td class="duration" data-value="834666666">0.928</td>
+              <td class="duration" data-value="2504000000">2.504</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC5_ChangeBookingStep.user_navigate_to_my_booking_page()</td>
+              <td>7</td>
+              <td class="duration" data-value="3454571428">3.454</td>
+              <td class="duration" data-value="3454571428">3.888</td>
+              <td class="duration" data-value="24182000000">24.182</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC5_ChangeBookingStep.user_should_verify_same_hotel_is_booked_in_bookings_page()</td>
+              <td>3</td>
+              <td class="duration" data-value="384333333">0.384</td>
+              <td class="duration" data-value="384333333">0.479</td>
+              <td class="duration" data-value="1153000000">1.153</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC5_ChangeBookingStep.user_should_verify_success_message_after_navigating_to_my_bookings_page(java.lang.String)</td>
+              <td>7</td>
+              <td class="duration" data-value="291714285">0.291</td>
+              <td class="duration" data-value="291714285">0.584</td>
+              <td class="duration" data-value="2042000000">2.042</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC5_ChangeBookingStep.user_should_verify_success_message_after_updating(java.lang.String)</td>
+              <td>4</td>
+              <td class="duration" data-value="237000000">0.237</td>
+              <td class="duration" data-value="237000000">0.368</td>
+              <td class="duration" data-value="948000000">0.948</td>
+              <td class="failed">75.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC5_ChangeBookingStep.user_should_verify_the_same_order_id_is_present()</td>
+              <td>3</td>
+              <td class="duration" data-value="171333333">0.171</td>
+              <td class="duration" data-value="171333333">0.179</td>
+              <td class="duration" data-value="514000000">0.514</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC5_ChangeBookingStep.user_should_verify_the_same_price_is_present()</td>
+              <td>3</td>
+              <td class="duration" data-value="153666666">0.153</td>
+              <td class="duration" data-value="153666666">0.156</td>
+              <td class="duration" data-value="461000000">0.461</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC6_CancelBookingStep.user_should_cancel_the_booking_of_first_available_booking_detail()</td>
+              <td>1</td>
+              <td class="duration" data-value="494000000">0.494</td>
+              <td class="duration" data-value="494000000">0.494</td>
+              <td class="duration" data-value="494000000">0.494</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC6_CancelBookingStep.user_should_cancel_the_booking_of_the_particular_order()</td>
+              <td>3</td>
+              <td class="duration" data-value="17257000000">17.257</td>
+              <td class="duration" data-value="17257000000">50.729</td>
+              <td class="duration" data-value="51771000000">51.771</td>
+              <td class="failed">66.67%</td>
+            </tr>
+            <tr>
+              <td class="location">com.stepdefinition.TC6_CancelBookingStep.user_should_verify_success_message_after_cancel_order_id(java.lang.String)</td>
+              <td>4</td>
+              <td class="duration" data-value="2543000000">2.543</td>
+              <td class="duration" data-value="2543000000">3.966</td>
+              <td class="duration" data-value="10172000000">10.172</td>
+              <td class="failed">75.00%</td>
+            </tr>
+        </tbody>
+
+        <tfoot class="total">
+          <tr>
+            <td>45</td>
+            <td>307</td>
+            <td class="duration">2.888</td>
+            <td class="duration">2:40.546</td>
+            <td class="duration">14:46.797</td>
+            <td>Totals</td>
+          </tr>
+        </tfoot>
+
+      </table>
+    </div>
+  </div>
+</div>
+
+
+<nav class="navbar navbar-default" id="footer">
+  <div class="container-fluid">
+    <p class="navbar-text navbar-right">
+        <small>generate Cucumber HTML reports via:&nbsp;</small>
+        <a class="navbar-link" href="https://github.com/jenkinsci/cucumber-reports-plugin">Jenkins Plugin</a> |
+        <a class="navbar-link" href="https://github.com/damianszczepanik/cucumber-reporting">Standalone</a> |
+        <a class="navbar-link" href="https://github.com/damianszczepanik/cucumber-sandwich">Sandwich</a> |
+        <a class="navbar-link" href="https://github.com/damianszczepanik/maven-cucumber-reporting">Maven</a>
+        &nbsp;&nbsp;
+    </p>
+  </div>
+</nav>
+
+</body>
+</html>
